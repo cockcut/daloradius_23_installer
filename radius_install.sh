@@ -55,8 +55,14 @@ sudo systemctl start mariadb
 sudo systemctl enable mariadb
 # --- 3-2. MySQL/MariaDB root 계정 설정 ---
 echo "--- 3-2. MySQL/MariaDB root 계정 설정..."
-read -sp "MySQL/MariaDB root 비밀번호를 입력하세요: " MYSQL_ROOT_PASSWORD
-echo ""
+while true; do
+    read -sp "MySQL/MariaDB root 비밀번호를 입력하세요: " MYSQL_ROOT_PASSWORD
+    echo ""
+    if [ -n "$MYSQL_ROOT_PASSWORD" ]; then
+        break
+    fi
+    echo "비밀번호가 비어 있습니다. 다시 입력하세요."
+done
 # --- 3-2. daloRadius에서 사용할 DB 설정 ---
 echo "--- 3-2. daloRadius에서 사용할 DB 설정..."
 read -p "Enter MySQL/MariaDB Host (Enter 입력시 : localhost): " input_host
