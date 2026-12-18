@@ -17,6 +17,18 @@ sudo dnf -y remove freeradius freeradius-mysql freeradius-utils
 sudo rm -rf /etc/raddb
 sudo dnf -y install freeradius freeradius-mysql freeradius-utils mariadb-server httpd php php-cli php-fpm php-mysqlnd php-gd php-ldap php-pear php-xml php-mbstring php-curl php-zip php-pdo unzip wget openssl firewalld
 sudo pear install DB
+echo "--- 1-1. php 8.3.x 설치 중..."
+sudo rpm -qa | grep -E '^php' > /root/php72-packages.txt
+sudo cp -a /etc/php.ini /etc/php.ini.bak.72 2>/dev/null
+sudo cp -a /etc/php-fpm.d /root/php-fpm.d.bak.72 2>/dev/null
+sudo cp -a /etc/httpd/conf.d /root/httpd-conf.d.bak.72
+sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+sudo dnf makecache
+sudo dnf module list php | grep -i remi
+sudo dnf module reset -y php
+sudo dnf module enable -y php:remi-8.3
+sudo dnf distro-sync -y 'php*'
+echo "--- 1-1. php 8.3.x 설치 완료..."
 
 # --- 2. daloRADIUS 파일 다운로드 및 압축 해제 ---
 echo "--- 2. daloRADIUS 파일 다운로드 및 압축 해제 중..."
